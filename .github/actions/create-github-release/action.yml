@@ -36,4 +36,11 @@ runs:
       env:
         GITHUB_TOKEN: ${{ inputs.token }}
         TAG: ${{ format('v{0}', inputs.milestone) }}
-      run: gh release create "$TAG" --title "$TAG" --verify-tag --notes-file changelog.md ${{ inputs.pre-release == 'true' && '--prerelease' || format('--latest={0}', inputs.latest) }} ${{ inputs.draft == 'true' && '--draft' || '' }}
+        RELEASE_TYPE: ${{ inputs.pre-release == 'true' && '--prerelease' || format('--latest={0}', inputs.latest) }}
+        DRAFT: ${{ inputs.draft == 'true' && '--draft' || '' }}
+      run: |
+        args=("$RELEASE_TYPE")
+        if [ -n "$DRAFT" ]; then
+          args+=("$DRAFT")
+        fi
+        gh release create "$TAG" --title "$TAG" --verify-tag --notes-file changelog.md "${args[@]}"
