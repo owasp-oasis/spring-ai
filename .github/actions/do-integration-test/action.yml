@@ -28,12 +28,18 @@ runs:
 
     - name: Run ${{ inputs.model-name }} model tests
       shell: bash
+      env:
+        SPRING_BOOT_VERSION: ${{ inputs.spring-boot-version }}
       run: |
+        spring_boot_args=()
+        if [ -n "$SPRING_BOOT_VERSION" ]; then
+          spring_boot_args+=("-Dspring-boot.version=$SPRING_BOOT_VERSION")
+        fi
         echo 'Running with maven properties:' ${{ inputs.maven-properties }}
         ./mvnw --batch-mode -ntp --no-snapshot-updates \
           -pl models/spring-ai-${{ inputs.model-name }} \
           -Pintegration-tests \
           ${{ inputs.maven-properties }} \
-          ${{ inputs.spring-boot-version != '' && format('-Dspring-boot.version={0}', inputs.spring-boot-version) || '' }} \
+          "${spring_boot_args[@]}" \
           -Dfailsafe.rerunFailingTestsCount=2 \
           verify
