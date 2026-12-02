@@ -45,11 +45,13 @@ runs:
 
     - name: Run Spring AI Autoconfigure Embedding Observation test
       shell: bash
+      env:
+        SPRING_BOOT_VERSION: ${{ inputs.spring-boot-version }}
       run: |
         echo 'Running with maven properties:' ${{ inputs.maven-properties }}
         ./mvnw --batch-mode -ntp --no-snapshot-updates \
           -pl auto-configurations/models/embedding/observation/spring-ai-autoconfigure-model-embedding-observation \
-          -Pintegration-tests ${{ inputs.maven-properties }} ${{ inputs.spring-boot-version != '' && format('-Dspring-boot.version={0}', inputs.spring-boot-version) || '' }} -Dfailsafe.rerunFailingTestsCount=2 verify
+          -Pintegration-tests ${{ inputs.maven-properties }} ${SPRING_BOOT_VERSION:+"-Dspring-boot.version=$SPRING_BOOT_VERSION"} -Dfailsafe.rerunFailingTestsCount=2 verify
 
     - name: Run Spring AI Autoconfigure Image Observation test
       shell: bash
