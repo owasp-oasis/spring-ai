@@ -26,9 +26,13 @@ jobs:
       id: "retry"
       env:
         GH_TOKEN: "${{ secrets.RELEASE_TRAIN_PARTICIPANT_GITHUB_TOKEN }}"
+        RELEASE_TRAIN_REPOSITORY: "${{ inputs.release-train-repository }}"
+        RELEASE_TRAIN: "${{ inputs.release-train }}"
+        RELEASE_BRANCH: "${{ github.ref_name }}"
+        RELEASE_REPOSITORY: "${{ github.repository }}"
       run: |-
         gh workflow run retry \
-        --repo ${{ inputs.release-train-repository }} \
-        --ref ${{ inputs.release-train }} \
-        --field release-branch=${{ github.ref_name }} \
-        --field release-repository=${{ github.repository }}
+        --repo "$RELEASE_TRAIN_REPOSITORY" \
+        --ref "$RELEASE_TRAIN" \
+        --field "release-branch=$RELEASE_BRANCH" \
+        --field "release-repository=$RELEASE_REPOSITORY"
