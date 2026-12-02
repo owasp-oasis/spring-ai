@@ -165,7 +165,7 @@ jobs:
 
       - name: Set up JDK
         if: steps.secret_check.conclusion == 'success'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           java-version: '17'
           distribution: 'liberica'
