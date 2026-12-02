@@ -114,16 +114,18 @@ jobs:
       id: "send-callback"
       if: "${{ always() }}"
       env:
+        CALLBACK_REPOSITORY: "${{ inputs.callback }}"
+        CALLBACK_REF: "${{ inputs.callback-ref }}"
         GH_TOKEN: "${{ secrets.RELEASE_TRAIN_PARTICIPANT_GITHUB_TOKEN }}"
       run: |-
         gh workflow run callback \
-        --repo ${{ inputs.callback }} \
-        --ref ${{ inputs.callback-ref }} \
+        --repo "$CALLBACK_REPOSITORY" \
+        --ref "$CALLBACK_REF" \
         --field commit-hash=${{ steps.check-out-code.outputs.commit }} \
         --field deployment-repository-artifact-identifier=${{ steps.upload-deployment-repository.outputs.artifact-id }} \
         --field deployment-spec-artifact-identifier=${{ steps.upload-deployment-spec.outputs.artifact-id }} \
-        --field release-branch=${{ github.ref_name }} \
-        --field release-repository=${{ github.repository }} \
+        --field "release-branch=$GITHUB_REF_NAME" \
+        --field "release-repository=$GITHUB_REPOSITORY" \
         --field repeated-build-repository-artifact-identifier=${{ steps.upload-repeated-build-repository.outputs.artifact-id }} \
         --field result=${{ job.status == 'success' && 'built' || 'build-failed' }} \
-        --field workflow-run-url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        --field "workflow-run-url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
