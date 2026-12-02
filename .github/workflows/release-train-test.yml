@@ -63,16 +63,23 @@ jobs:
       id: "send-callback"
       if: "${{ always() }}"
       env:
+        CALLBACK_REPOSITORY: "${{ inputs.callback }}"
+        CALLBACK_REF: "${{ inputs.callback-ref }}"
+        COMMIT_HASH: "${{ steps.check-out-code.outputs.commit }}"
         GH_TOKEN: "${{ secrets.RELEASE_TRAIN_PARTICIPANT_GITHUB_TOKEN }}"
+        RELEASE_BRANCH: "${{ github.ref_name }}"
+        RELEASE_REPOSITORY: "${{ github.repository }}"
+        RESULT: "${{ job.status == 'success' && 'tested' || 'test-failed' }}"
+        WORKFLOW_RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       run: |-
         gh workflow run callback \
-        --repo ${{ inputs.callback }} \
-        --ref ${{ inputs.callback-ref }} \
-        --field commit-hash=${{ steps.check-out-code.outputs.commit }} \
-        --field release-branch=${{ github.ref_name }} \
-        --field release-repository=${{ github.repository }} \
-        --field result=${{ job.status == 'success' && 'tested' || 'test-failed' }} \
-        --field workflow-run-url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        --repo "$CALLBACK_REPOSITORY" \
+        --ref "$CALLBACK_REF" \
+        --field "commit-hash=$COMMIT_HASH" \
+        --field "release-branch=$RELEASE_BRANCH" \
+        --field "release-repository=$RELEASE_REPOSITORY" \
+        --field "result=$RESULT" \
+        --field "workflow-run-url=$WORKFLOW_RUN_URL"
     - name: "Upload Build System Reports"
       id: "upload-build-system-reports"
       if: "${{ failure() }}"
