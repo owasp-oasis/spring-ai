@@ -173,7 +173,7 @@ jobs:
 
       - name: Download Spring AI built artifacts
         if: steps.secret_check.conclusion == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: build-artifacts
           path: ~/.m2/repository/org/springframework/ai
