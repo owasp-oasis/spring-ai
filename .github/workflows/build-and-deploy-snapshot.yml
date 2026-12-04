@@ -57,7 +57,7 @@ jobs:
           ./mvnw ${{ vars.COMMERCIAL && '-s commercial-settings.xml -Pcommercial' || '' }} --batch-mode -ntp --update-snapshots clean install
 
       - name: Upload Spring-AI Built Artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: build-artifacts
           path: ~/.m2/repository/org/springframework/ai
